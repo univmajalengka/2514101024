@@ -1,0 +1,51 @@
+ANALISIS ERROR KODE PENDAFTARAN SISWA
+
+A. form-daftar.php
+
+Penulisan <DOCTYPE > salah.
+Dampak: tidak ada pesan error, tetapi browser masuk quirks mode.
+Perbaikan: <!DOCTYPE html>
+Input tidak memiliki id dan atribut required.
+Dampak: label tidak terhubung ke input. Jika radio jenis kelamin tidak dipilih, muncul Undefined array key "jenis_kelamin".
+Perbaikan: tambahkan id pada setiap input dan required pada field wajib.
+
+B. proses-pendaftaran-2.php
+
+Variabel sekolah tanpa tanda $.
+Pesan error: Parse error: syntax error, unexpected token "=".
+Penjelasan: variabel PHP wajib diawali $, sehingga seluruh script berhenti.
+Perbaikan: $sekolah = $_POST['sekolah_asal'];
+Query memasukkan input langsung ke SQL.
+Dampak: rentan SQL Injection dan error SQL jika input mengandung tanda petik.
+Perbaikan: gunakan prepared statement.
+Penulisan VALUE pada query INSERT.
+Dampak: tidak error di MySQL, tetapi tidak sesuai standar SQL.
+Perbaikan: gunakan VALUES.
+Fungsi header() tanpa exit.
+Pesan error: Warning: Cannot modify header information - headers already sent.
+Perbaikan: tambahkan exit; setelah setiap header().
+File index.php belum dibuat.
+Pesan error: 404 Not Found.
+Perbaikan: buat file index.php untuk menampilkan status sukses atau gagal.
+
+C. koneksi.php
+
+Password database salah (12345).
+Pesan error: Access denied for user 'root'@'localhost'.
+Penjelasan: pada XAMPP, user root tidak memiliki password.
+Perbaikan: sesuaikan $password dengan konfigurasi MySQL (kosongkan jika default).
+Database belum dibuat.
+Pesan error: Unknown database 'pendaftaran_siswa'.
+Perbaikan: jalankan CREATE DATABASE pendaftaran_siswa;
+Tabel belum dibuat.
+Pesan error: Table 'pendaftaran_siswa.calon_siswa' doesn't exist.
+Perbaikan: jalankan script SQL tabel calon_siswa.
+Nama file Koneksi.php tidak sama dengan koneksi.php yang dipanggil.
+Pesan error: Failed to open stream: No such file or directory (pada server Linux).
+Perbaikan: samakan penulisan huruf besar dan kecil pada nama file.
+
+D. Script SQL calon_siswa
+
+Terdapat AUTO_INCREMENT=13, collation latin1_swedish_ci, dan INT(11).
+Dampak: ID dimulai dari 13, karakter non-Latin bermasalah, dan muncul warning di MySQL 8.
+Perbaikan: hapus AUTO_INCREMENT=13, gunakan utf8mb4, dan tulis INT.
